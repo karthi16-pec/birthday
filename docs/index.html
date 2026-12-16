@@ -128,7 +128,7 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 <canvas id="stars" aria-hidden="true"></canvas><div class="frame" aria-hidden="true"></div><div class="butterfly one" aria-hidden="true">🦋</div><div class="butterfly two" aria-hidden="true">🦋</div>
 <div class="topbar"><button id="songOpen" type="button">▶ Play Vennilavu Saaral</button><button id="sound" type="button" aria-pressed="false">♫ Sound off</button></div>
 <div id="songModal" class="song-modal hidden" role="dialog" aria-modal="true" aria-labelledby="songTitle">
- <div class="song-panel"><button id="songClose" class="song-close" type="button" aria-label="Close song player">×</button><p class="eyebrow">A little music for the princess</p><h2 id="songTitle">Vennilavu Saaral</h2><p class="song-credit">From Amaran · Saregama Tamil · Tap play if your browser pauses autoplay</p><div class="video-frame"><iframe id="songFrame" title="Vennilavu Saaral from Amaran - official Saregama Tamil video" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="song-link" href="https://www.youtube.com/watch?v=2g9zQp0jruM" target="_blank" rel="noopener">If the player does not start, tap here to play the official song on YouTube ↗</a></div>
+ <div class="song-panel"><button id="songClose" class="song-close" type="button" aria-label="Close song player">×</button><p class="eyebrow">A little music for the princess</p><h2 id="songTitle">Vennilavu Saaral</h2><p class="song-credit">From Amaran · Saregama Tamil · Tap play if your browser pauses autoplay</p><div class="video-frame"><iframe id="songFrame" title="Vennilavu Saaral from Amaran - official Saregama Tamil video" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="song-link" href="https://www.youtube.com/watch?v=t-0DiScLUl8" target="_blank" rel="noopener">If the player does not start, tap here to play the official song on YouTube ↗</a></div>
 </div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card" id="gateCard">
@@ -307,7 +307,7 @@ function playNotes(notes){if(!soundOn)return;const ac=getAudio();if(!ac)return;n
 function musicLoop(){if(!soundOn)return;playNotes([392,523,659,784]);musicTimer=setTimeout(()=>{playNotes([349,440,523,698]);musicTimer=setTimeout(musicLoop,3100)},1600)}
 $('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ Sound on':'♫ Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){getAudio();musicLoop()}else{clearTimeout(musicTimer)}});
 const songModal=$('songModal'),songFrame=$('songFrame');
-const officialSongUrl='https://www.youtube.com/embed/2g9zQp0jruM?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1';
+const officialSongUrl='https://www.youtube.com/embed/t-0DiScLUl8?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1';
 function startBirthdaySong(){songModal.classList.remove('hidden');songFrame.src=officialSongUrl}
 function openSong(){if(soundOn){soundOn=false;clearTimeout(musicTimer);$('sound').textContent='♫ Sound off';$('sound').setAttribute('aria-pressed','false')}songModal.classList.remove('hidden');songFrame.src=officialSongUrl;$('songClose').focus()}
 function closeSong(){songModal.classList.add('hidden');songFrame.src='';$('songOpen').focus()}
