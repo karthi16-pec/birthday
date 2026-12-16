@@ -33,7 +33,7 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 .welcome-crown{font-size:4rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 18px #efd49a88)}
 /* cake */
 /* stronger dimensional lighting and side depth for the princess cake */
-#cakeSvg{filter:drop-shadow(0 26px 24px #08041188);transform:perspective(900px) rotateX(7deg) rotateY(-2deg);transform-style:preserve-3d}
+#cakeSvg{filter:saturate(1.85) contrast(1.08) drop-shadow(0 26px 24px #08041188);transform:perspective(900px) rotateX(7deg) rotateY(-2deg);transform-style:preserve-3d}
 #cakeSvg .cake-side{stroke:#fff8;stroke-width:1.4}
 #cakeSvg .cake-top{filter:url(#cakeShadow)}
 #cakeSvg .drip{filter:url(#softCakeShadow)}
@@ -42,7 +42,7 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 
 .cake-wrap{width:min(94vw,560px);perspective:1100px;filter:drop-shadow(0 28px 30px #08041188);animation:cakeIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cakeIn{from{opacity:0;transform:translateY(65px) scale(.8)}to{opacity:1;transform:none}}
-#cakeSvg{display:block;width:100%;max-height:56svh;overflow:visible;transform:rotateX(5deg);transform-origin:50% 80%}
+#cakeSvg{display:block;width:100%;max-height:56svh;overflow:visible;filter:saturate(1.85) contrast(1.08);transform:rotateX(5deg);transform-origin:50% 80%}
 #cakeSvg .cake-top{filter:url(#cakeShadow)}
 #cakeSvg .cake-side{stroke:#fff6;stroke-width:1.2}
 #cakeSvg .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s infinite alternate}
@@ -150,7 +150,7 @@ h1,h2{color:#ffe6b2;text-shadow:0 0 18px #ff80c477,0 0 38px #a879ff55}
 <body>
 <canvas id="stars" aria-hidden="true"></canvas><div class="frame" aria-hidden="true"></div><div class="butterfly one" aria-hidden="true">🦋</div><div class="butterfly two" aria-hidden="true">🦋</div>
 <div class="topbar"><button id="sound" type="button" aria-pressed="false">♫ Music off</button></div>
-<audio id="birthdayBgm" src="birthday-bgm.mp3.mpeg" preload="auto" loop></audio>
+<audio id="birthdayBgm" src="https://raw.githubusercontent.com/karthi16-pec/birthday/main/birthday-bgm.mp3.mpeg" preload="auto" loop></audio>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card" id="gateCard">
   <div class="crown" aria-hidden="true">♕</div><p class="eyebrow">A royal surprise awaits</p><h1 id="gateTitle">A Secret Garden</h1>
@@ -165,50 +165,7 @@ h1,h2{color:#ffe6b2;text-shadow:0 0 18px #ff80c477,0 0 38px #a879ff55}
  </div>
 </div>
 <main id="experience" aria-hidden="true">
-<section class="scene active envelope-scene" data-scene="0">
- <p class="eyebrow">A little secret, sealed with love</p>
- <h1>A Letter for Princess Varsha</h1>
- <p class="intro">A little golden key is waiting to unlock something special...</p>
- <div class="envelope-stage" id="envelopeStage">
-  <article class="letter-reveal" id="letterReveal" aria-label="Birthday letter for Varsha">
-   <div class="letter-ornament">✦ &nbsp; A LETTER FROM THE HEART &nbsp; ✦</div>
-   <div class="letter" id="letterInside">My Dear Varsha,
-
-Today is a special day because it celebrates someone who deserves all the happiness, love, and beautiful moments this world has to offer.
-
-May your life always be filled with endless smiles, wonderful memories, unexpected surprises, and dreams that turn into reality.
-
-May every new chapter bring you more happiness, confidence, strength, and success.
-
-Never stop smiling, never stop dreaming, and always remember how special you are.
-
-I hope this little surprise brings a beautiful smile to your face.
-
-Wishing you a lifetime of happiness, love, and countless reasons to celebrate.
-
-Happy Birthday, Varsha!
-
-With lots of love,
-Your Special Person <span class="sig">♥</span></div>
-   <div class="letter-ornament">❀ &nbsp; Made with love, just for you. &nbsp; ❀</div>
-  </article>
-  <div class="envelope" id="envelope">
-   <div class="env-back"></div>
-   <div class="env-letter-edge"></div>
-   <div class="env-pocket"></div>
-   <div class="env-flap" id="envFlap"></div>
-   <div class="wax-lock" id="waxLock" aria-hidden="true"><span>♕</span><i></i></div>
-   <div class="env-seam"></div>
-  </div>
-  <button class="magic-key" id="magicKey" type="button" aria-label="Turn the golden key to unlock the envelope">
-   <svg viewBox="0 0 150 70" role="img" aria-hidden="true"><defs><linearGradient id="keyGold" x2="0" y2="1"><stop stop-color="#fff4c6"/><stop offset=".35" stop-color="#e9bd63"/><stop offset=".7" stop-color="#9b642c"/><stop offset="1" stop-color="#f6d98e"/></linearGradient></defs><circle cx="35" cy="35" r="22" fill="none" stroke="url(#keyGold)" stroke-width="9"/><circle cx="35" cy="35" r="9" fill="none" stroke="#f8e1a1" stroke-width="3"/><path d="M56 35H137L137 25H124V45H113V35" fill="none" stroke="url(#keyGold)" stroke-width="10" stroke-linejoin="round"/><path d="M57 31H135" stroke="#fff1bd" stroke-width="2" opacity=".75"/></svg>
-   <span>Use the key</span>
-  </button>
- </div>
- <p class="key-hint" id="keyHint" aria-live="polite">Tap the golden key to open your letter ✨</p>
- <button class="primary hidden" id="letterContinue" type="button">Continue to the birthday surprise ✧</button>
-</section>
-<section class="scene" data-scene="1"><p class="eyebrow">A royal celebration</p><h2>Make a Wish, Varsha!</h2><p class="intro">Two tiers of sweetness, a crown of gold, and little lights for all the dreams in your heart.</p>
+<section class="scene active" data-scene="0"><p class="eyebrow">A royal celebration</p><h2>Make a Wish, Varsha!</h2><p class="intro">Two tiers of sweetness, a crown of gold, and little lights for all the dreams in your heart.</p>
 <div class="cake-wrap" id="cakeWrap"><div id="cake3d" aria-hidden="true"></div><svg id="cakeSvg" viewBox="0 0 520 450" role="img" aria-label="A realistic three-dimensional pink and lavender princess birthday cake with gold crown, pearl decorations and glowing candles">
 <defs>
  <linearGradient id="velvetPink" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#8f3f70"/><stop offset=".18" stop-color="#d978a7"/><stop offset=".48" stop-color="#ffd5e5"/><stop offset=".7" stop-color="#d77ca8"/><stop offset="1" stop-color="#71345f"/></linearGradient>
@@ -283,11 +240,54 @@ Your Special Person <span class="sig">♥</span></div>
 </g>
 <g class="sparkle" fill="#fff1bd"><path d="M60 168l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/><path d="M458 206l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
 </svg></div><p id="cakeMessage" aria-live="polite">Close your eyes, make a wish, and tap below to blow out the candles.</p><button id="blow">✧ Blow out the candles ✧</button></section>
-<section class="scene" data-scene="2"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-heart" id="photoHeart">
+<section class="scene" data-scene="1"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-heart" id="photoHeart">
 <svg viewBox="0 0 320 300" aria-hidden="true"><defs><clipPath id="photoClip"><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z"/></clipPath><linearGradient id="heartLine" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset=".5" stop-color="#e9a6cb"/><stop offset="1" stop-color="#c8afe8"/></linearGradient></defs><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z" fill="#6e3a75" stroke="url(#heartLine)" stroke-width="7"/><path d="M160 266 C55 196 26 140 34 87 C43 32 111 24 160 96 C209 24 277 32 286 87 C294 140 265 196 160 266Z" fill="none" stroke="#fff4e8" stroke-width="2" stroke-dasharray="3 8"/></svg>
 <img id="varshaPhoto" alt="Varsha's photograph"><div class="photo-placeholder"><span style="font-size:2.3rem">♡</span><strong>Her beautiful smile belongs here</strong><span style="font-size:.92rem">Add the original photo to complete this heart.</span></div></div><label class="upload-label photo-change">Choose or change photo<input id="photoInput" type="file" accept="image/*"></label><p class="caption">Your selected photo is saved on this device, so it stays here when you reopen the page. ♡</p></section>
-<section class="scene" data-scene="3"><p class="eyebrow">A wish for every star</p><h2>Birthday Wishes</h2><p class="intro">May every beautiful thing find its way to you.</p><div class="wish-grid">
+<section class="scene" data-scene="2"><p class="eyebrow">A wish for every star</p><h2>Birthday Wishes</h2><p class="intro">May every beautiful thing find its way to you.</p><div class="wish-grid">
 <div class="wish-card"><span>🌷</span>May your days bloom with happiness.</div><div class="wish-card"><span>✨</span>May your dreams turn into reality.</div><div class="wish-card"><span>🦋</span>May you always feel free to shine.</div><div class="wish-card"><span>💗</span>May you be surrounded by love and kindness.</div><div class="wish-card"><span>👑</span>May success follow every step you take.</div><div class="wish-card"><span>🌙</span>May life surprise you in the loveliest ways.</div></div></section>
+<section class="scene envelope-scene" data-scene="3">
+ <p class="eyebrow">A little secret, sealed with love</p>
+ <h1>A Letter for Princess Varsha</h1>
+ <p class="intro">A little golden key is waiting to unlock something special...</p>
+ <div class="envelope-stage" id="envelopeStage">
+  <article class="letter-reveal" id="letterReveal" aria-label="Birthday letter for Varsha">
+   <div class="letter-ornament">✦ &nbsp; A LETTER FROM THE HEART &nbsp; ✦</div>
+   <div class="letter" id="letterInside">My Dear Varsha,
+
+Today is a special day because it celebrates someone who deserves all the happiness, love, and beautiful moments this world has to offer.
+
+May your life always be filled with endless smiles, wonderful memories, unexpected surprises, and dreams that turn into reality.
+
+May every new chapter bring you more happiness, confidence, strength, and success.
+
+Never stop smiling, never stop dreaming, and always remember how special you are.
+
+I hope this little surprise brings a beautiful smile to your face.
+
+Wishing you a lifetime of happiness, love, and countless reasons to celebrate.
+
+Happy Birthday, Varsha!
+
+With lots of love,
+Your Special Person <span class="sig">♥</span></div>
+   <div class="letter-ornament">❀ &nbsp; Made with love, just for you. &nbsp; ❀</div>
+  </article>
+  <div class="envelope" id="envelope">
+   <div class="env-back"></div>
+   <div class="env-letter-edge"></div>
+   <div class="env-pocket"></div>
+   <div class="env-flap" id="envFlap"></div>
+   <div class="wax-lock" id="waxLock" aria-hidden="true"><span>♕</span><i></i></div>
+   <div class="env-seam"></div>
+  </div>
+  <button class="magic-key" id="magicKey" type="button" aria-label="Turn the golden key to unlock the envelope">
+   <svg viewBox="0 0 150 70" role="img" aria-hidden="true"><defs><linearGradient id="keyGold" x2="0" y2="1"><stop stop-color="#fff4c6"/><stop offset=".35" stop-color="#e9bd63"/><stop offset=".7" stop-color="#9b642c"/><stop offset="1" stop-color="#f6d98e"/></linearGradient></defs><circle cx="35" cy="35" r="22" fill="none" stroke="url(#keyGold)" stroke-width="9"/><circle cx="35" cy="35" r="9" fill="none" stroke="#f8e1a1" stroke-width="3"/><path d="M56 35H137L137 25H124V45H113V35" fill="none" stroke="url(#keyGold)" stroke-width="10" stroke-linejoin="round"/><path d="M57 31H135" stroke="#fff1bd" stroke-width="2" opacity=".75"/></svg>
+   <span>Use the key</span>
+  </button>
+ </div>
+ <p class="key-hint" id="keyHint" aria-live="polite">Tap the golden key to open your letter ✨</p>
+ <button class="primary hidden" id="letterContinue" type="button">Continue to the birthday surprise ✧</button>
+</section>
 <section class="scene" data-scene="4"><div class="final-stars">✦ ✧ ✦</div><div class="welcome-crown">♕</div><p class="eyebrow">And the fairytale continues...</p><h1>Happy Birthday, Princess Varsha!</h1><p class="intro">May your life be as magical as this little celebration, as bright as every candle, and as beautiful as your heart.</p><p class="script">Keep shining. Keep smiling. Always be you. ♡</p><div id="finalHearts" class="final-stars">♡ ♥ ♡</div><button id="restart">↻ Relive the magic</button></section>
 </main>
 <nav id="nav" class="hidden" aria-label="Birthday scenes"><button id="prev">← Back</button><button id="next" class="primary">Next ✧</button></nav>
