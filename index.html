@@ -71,7 +71,7 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 .magic-key svg{width:128px;height:54px;filter:drop-shadow(0 2px 2px #6b421f66)}
 .magic-key span{font-size:.85rem;font-weight:700;line-height:1}
 @keyframes keyFloat{50%{transform:translateY(-9px) rotate(-3deg)}}
-.letter-reveal{position:absolute;z-index:3;left:50%;top:4px;width:min(88vw,540px);height:min(53svh,430px);overflow:auto;padding:20px 22px 16px;border:5px double #d3a36a;border-radius:8px 14px 8px 14px;background:repeating-linear-gradient(90deg,#0000 0 4px,#a17b3d0b 4px 5px),linear-gradient(145deg,#fffaf0,#eddbbb);box-shadow:0 20px 45px #08041199;color:#4a2c4d;opacity:0;visibility:hidden;transform:translate(-50%,55%) scale(.86);transform-origin:bottom center;transition:transform 1.25s cubic-bezier(.16,.8,.25,1),opacity .6s,visibility .6s;scrollbar-width:thin;scrollbar-color:#c98a7d88 transparent}
+.letter-reveal{position:absolute;z-index:3;left:50%;top:4px;width:min(90vw,600px);height:auto;max-height:min(74svh,700px);overflow:auto;padding:20px 22px 16px;border:5px double #d3a36a;border-radius:8px 14px 8px 14px;background:repeating-linear-gradient(90deg,#0000 0 4px,#a17b3d0b 4px 5px),linear-gradient(145deg,#fffaf0,#eddbbb);box-shadow:0 20px 45px #08041199;color:#4a2c4d;opacity:0;visibility:hidden;transform:translate(-50%,55%) scale(.86);transform-origin:bottom center;transition:transform 1.25s cubic-bezier(.16,.8,.25,1),opacity .6s,visibility .6s;scrollbar-width:thin;scrollbar-color:#c98a7d88 transparent}
 .letter-reveal .letter{width:100%;max-height:none;overflow:visible;padding:8px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#4a2c4d;font-size:clamp(1.2rem,3.8vw,1.55rem)}
 .letter-ornament{font:600 .72rem var(--serif);letter-spacing:.16em;color:#9d6a52;margin:2px 0 9px}
 .envelope-stage.opened .env-flap{transform:rotateX(180deg);z-index:1}
@@ -85,21 +85,13 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 @keyframes flowerBurst{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot))}}
 .glitter-pop{position:fixed;z-index:49;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;pointer-events:none;background:#fff4b9;box-shadow:0 0 8px 3px #fff4b9aa;animation:glitterBurst 1s ease-out forwards}
 @keyframes glitterBurst{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
-@media(max-width:520px){.envelope-stage{height:560px;min-height:540px;width:100%}.envelope{width:min(88vw,380px);height:230px;bottom:32px}.magic-key{right:calc(50% - 68px);bottom:2px;width:136px;min-height:60px}.magic-key svg{height:43px}.letter-reveal{top:2px;width:92vw;height:min(48svh,380px);padding:14px 15px 12px}.letter-reveal .letter{font-size:1.12rem;line-height:1.38}.letter-ornament{font-size:.62rem}.envelope-stage.opened .letter-reveal{transform:translate(-50%,0) scale(1)}}
-@media(max-height:700px){.envelope-stage{height:510px;min-height:490px}.letter-reveal{height:44svh}.envelope{height:220px}}
-/* photo heart */
-.photo-heart{width:min(84vw,390px);aspect-ratio:1.08;position:relative;filter:drop-shadow(0 0 24px #e85c9a88);animation:heartPulse 2.8s ease-in-out infinite}
-@keyframes heartPulse{50%{transform:scale(1.025)}}
-.photo-heart svg{width:100%;height:100%;position:absolute;inset:0}.photo-heart img{position:absolute;inset:8% 10% 12%;width:80%;height:78%;object-fit:cover;clip-path:path('M 150 270 C 30 190 0 120 25 65 C 50 10 120 20 150 80 C 180 20 250 10 275 65 C 300 120 270 190 150 270 Z');border:0;display:none}
-.photo-heart.has-photo img{display:block;clip-path:url(#photoClip)}.photo-heart.has-photo .photo-placeholder{display:none}
-.photo-placeholder{position:absolute;inset:18% 14%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed #efd49a99;border-radius:45% 45% 42% 42%;background:linear-gradient(145deg,#f2b8ce22,#c8afe822);color:#fff0f5;padding:22px}
+@media(max-width:520px){.envelope-stage{height:560px;min-height:540px;width:100%}.envelope{width:min(88vw,380px);height:230px;bottom:32px}.magic-key{right:calc(50% - 68px);bottom:2px;width:136px;min-height:60px}.magic-key svg{height:43px}.letter-reveal{top:2px;width:94vw;height:auto;max-height:min(66svh,560px);padding:14px 15px 12px}.letter-reveal .letter{font-size:1.12rem;line-height:1.38}.letter-ornament{font-size:.62rem}.envelope-stage.opened .letter-reveal{transform:translate(-50%,0) scale(1)}}
+@media(max-height:700px){.envelope-stage{height:510px;min-height:490px}.letter-reveal{max-height:66svh}.envelope{height:220px}}
 /* Floating butterflies add a gentle fairytale detail without blocking controls. */
 .butterfly{position:fixed;z-index:1;pointer-events:none;font-size:clamp(1.15rem,3vw,1.8rem);opacity:.55;filter:drop-shadow(0 0 10px #f2b8ce88);animation:butterflyDrift 18s ease-in-out infinite}
 .butterfly.one{left:5vw;top:28vh}
 .butterfly.two{right:7vw;bottom:24vh;animation-delay:-9s;animation-duration:21s}
 @keyframes butterflyDrift{0%,100%{transform:translate3d(0,0,0) rotate(-9deg)}35%{transform:translate3d(22px,-28px,0) rotate(8deg)}70%{transform:translate3d(-12px,16px,0) rotate(-4deg)}}
-.upload-label{display:inline-block;margin-top:10px;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;background:#ffffff14;cursor:pointer;font-size:.95rem}.upload-label input{position:absolute;width:1px;height:1px;opacity:0}
-.caption{max-width:500px;color:#fbe8f0;font-style:italic}
 /* letter and wish cards */
 .wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(94vw,620px)}
 .wish-card{padding:18px 12px;border:1px solid #efd49a55;border-radius:20px;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:0 12px 30px #0002;color:#fff1f6;font-size:1.12rem}
@@ -142,7 +134,7 @@ h1,h2{color:#ffe6b2;text-shadow:0 0 18px #ff80c477,0 0 38px #a879ff55}
 .env-pocket{background:linear-gradient(135deg,#ffd0e5,#e982bc 48%,#9e68d2)}
 .env-flap{background:linear-gradient(155deg,#ffe5f0,#ee9dc9 55%,#b276dc)}
 .wax-lock{box-shadow:0 0 24px #ff9bdc88,0 5px 15px #28102b99,inset 0 2px 8px #fff6}
-#cakeMessage,.caption,.key-hint{color:#ffe8f4}
+#cakeMessage,.key-hint{color:#ffe8f4}
 #birthdayBgm{display:none}
 
 
@@ -246,9 +238,7 @@ h1,h2{color:#ffe6b2;text-shadow:0 0 18px #ff80c477,0 0 38px #a879ff55}
 </g>
 <g class="sparkle" fill="#fff1bd"><path d="M60 168l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/><path d="M458 206l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
 </svg></div><p id="cakeMessage" aria-live="polite">Close your eyes, make a wish, and tap below to blow out the candles.</p><button id="blow">✧ Blow out the candles ✧</button></section>
-<section class="scene" data-scene="1"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-kavithai" lang="ta"><p>ஆயிரம் பூக்கள் பூத்தாலும்,<br>அதில் தனி அழகு உன் புன்னகை!<br>ஆயிரம் மழைத்துளிகள் விழுந்தாலும்,<br>அதில் தனி அழகு உன் வருகை!</p></div><div class="photo-heart" id="photoHeart">
-<svg viewBox="0 0 320 300" aria-hidden="true"><defs><clipPath id="photoClip"><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z"/></clipPath><linearGradient id="heartLine" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset=".5" stop-color="#e9a6cb"/><stop offset="1" stop-color="#c8afe8"/></linearGradient></defs><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z" fill="#6e3a75" stroke="url(#heartLine)" stroke-width="7"/><path d="M160 266 C55 196 26 140 34 87 C43 32 111 24 160 96 C209 24 277 32 286 87 C294 140 265 196 160 266Z" fill="none" stroke="#fff4e8" stroke-width="2" stroke-dasharray="3 8"/></svg>
-<img id="varshaPhoto" alt="Varsha's photograph"><div class="photo-placeholder"><span style="font-size:2.3rem">♡</span><strong>Her beautiful smile belongs here</strong><span style="font-size:.92rem">Add the original photo to complete this heart.</span></div></div><label class="upload-label photo-change">Choose or change photo<input id="photoInput" type="file" accept="image/*"></label><p class="caption">Your selected photo is saved on this device, so it stays here when you reopen the page. ♡</p></section>
+<section class="scene" data-scene="1"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-kavithai" lang="ta"><p>ஆயிரம் பூக்கள் பூத்தாலும்,<br>அதில் தனி அழகு உன் புன்னகை!<br>ஆயிரம் மழைத்துளிகள் விழுந்தாலும்,<br>அதில் தனி அழகு உன் வருகை!</p></div><p class="script">With love, just for you ♡</p></section>
 <section class="scene" data-scene="2"><p class="eyebrow">A wish for every star</p><h2>Birthday Wishes</h2><p class="intro">May every beautiful thing find its way to you.</p><div class="wish-grid">
 <div class="wish-card"><span>🌷</span>May your days bloom with happiness.</div><div class="wish-card"><span>✨</span>May your dreams turn into reality.</div><div class="wish-card"><span>🦋</span>May you always feel free to shine.</div><div class="wish-card"><span>💗</span>May you be surrounded by love and kindness.</div><div class="wish-card"><span>👑</span>May success follow every step you take.</div><div class="wish-card"><span>🌙</span>May life surprise you in the loveliest ways.</div></div></section>
 <section class="scene envelope-scene" data-scene="3">
@@ -322,12 +312,6 @@ function celebrate(){confetti(150)}
 let confettiPieces=[];function confetti(count){const canvas=$('stars'),ctx=canvas.getContext('2d');for(let i=0;i<count;i++)confettiPieces.push({x:Math.random()*canvas.width,y:-Math.random()*canvas.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,size:3+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.15,life:150+Math.random()*100,hue:Math.random()*360})}
 function blowCandles(){if(candlesOut)return;popFX(34);if(window.extinguish3DCandles)window.extinguish3DCandles();candlesOut=true;$('candles').classList.add('candles-out');$('cakeMessage').textContent='Your wish is on its way to the stars. Happy Birthday, Varsha! ♡';$('blow').textContent='✧ A wish made with love ✧';$('blow').disabled=true;confetti(190);playNotes([523,659,784,1047,1318])}
 $('blow').addEventListener('click',blowCandles);
-let photoObjectUrl='';
-function applyPhoto(blob){if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=URL.createObjectURL(blob);$('varshaPhoto').src=photoObjectUrl;$('photoHeart').classList.add('has-photo')}
-function openPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return}const req=indexedDB.open('varsha-princess-birthday',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('photos'))req.result.createObjectStore('photos')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function savePhoto(blob){try{const db=await openPhotoDB();const tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(blob,'varsha-original');tx.oncomplete=()=>db.close();tx.onerror=()=>db.close()}catch(error){console.warn('Photo could not be saved on this device.',error)}}
-async function restorePhoto(){try{const db=await openPhotoDB();const tx=db.transaction('photos','readonly');const req=tx.objectStore('photos').get('varsha-original');req.onsuccess=()=>{if(req.result)applyPhoto(req.result);db.close()};req.onerror=()=>db.close()}catch(error){/* Photo selection remains available even when local storage is unsupported. */}}
-$('photoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;if(file.size>20*1024*1024){$('cakeMessage').textContent='Please choose a photo smaller than 20 MB.';return}applyPhoto(file);savePhoto(file)});restorePhoto();
 $('restart').addEventListener('click',()=>{candlesOut=false;$('candles').classList.remove('candles-out');$('cakeMessage').textContent='Close your eyes, make a wish, and tap below to blow out the candles.';$('blow').disabled=false;$('blow').textContent='✧ Blow out the candles ✧';showScene(0);confetti(80)});
 const birthdayBgm=$('birthdayBgm');
 birthdayBgm.volume=.48;
