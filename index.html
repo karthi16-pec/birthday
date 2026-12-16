@@ -96,6 +96,27 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 .wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(94vw,620px)}
 .wish-card{padding:18px 12px;border:1px solid #efd49a55;border-radius:20px;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:0 12px 30px #0002;color:#fff1f6;font-size:1.12rem}
 .wish-card span{display:block;font-size:1.5rem;margin-bottom:5px}
+.wish-instruction{margin:0 auto;max-width:560px}
+.sealed-wish{min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:radial-gradient(circle at 50% 0%,#fff4,transparent 65%),linear-gradient(145deg,#a95c9d,#68418e 55%,#3e2b68);border:1px solid #ffe39a99;box-shadow:inset 0 1px #fff6,0 12px 30px #08041155,0 0 18px #e6a9ff22;transition:transform .25s,filter .25s,opacity .25s}
+.sealed-wish:not(:disabled){animation:sealedPulse 2.6s ease-in-out infinite}
+.sealed-wish:disabled{opacity:.52;filter:saturate(.55);cursor:not-allowed}
+.sealed-wish b{font:600 1.05rem var(--serif);letter-spacing:.12em;color:#fff0d2}
+.sealed-wish small{font-size:.9rem;color:#ffe6f3}
+.sealed-wish.completed{background:linear-gradient(145deg,#78518d,#493768);border-color:#ffe39a}
+@keyframes sealedPulse{50%{box-shadow:inset 0 1px #fff8,0 12px 30px #08041155,0 0 25px #f7c5ff66}}
+.scratch-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:#10071ddd;backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+.scratch-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.scratch-panel{position:relative;width:min(92vw,480px);padding:26px 20px 22px;border:1px solid #ffe39acc;border-radius:28px;background:radial-gradient(circle at 50% 0%,#fff3,transparent 45%),linear-gradient(145deg,#74488d,#34204f);box-shadow:0 25px 90px #0009,inset 0 1px #fff5}
+.scratch-panel h2{font-size:clamp(2.1rem,7vw,3.2rem);margin-bottom:14px}
+.scratch-close{position:absolute;top:10px;right:12px;width:40px;height:40px;padding:0;font:1.7rem Arial}
+.scratch-card{position:relative;width:min(100%,390px);height:190px;margin:0 auto;border:2px solid #ffe39a;border-radius:19px;overflow:hidden;background:linear-gradient(135deg,#fff7e9,#f5c9dc);box-shadow:0 12px 28px #170b2c88}
+.scratch-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#522d61}
+.scratch-message span{font-size:2.6rem;filter:drop-shadow(0 4px 7px #c17aa855)}
+.scratch-message p{margin:8px 0 0;font:600 clamp(1.3rem,4.4vw,1.75rem)/1.35 var(--serif)}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scratch-help{color:#ffebf5;font-size:1rem;margin:14px 0}
+#wishNext{margin-top:3px;background:linear-gradient(135deg,#e6b75e,#a66b9b);color:#321d48;border-color:#fff0b7}
+@media(max-width:520px){.sealed-wish{min-height:112px;padding:12px 7px}.scratch-panel{padding:24px 14px 18px}.scratch-card{height:180px}}
 .letter{width:min(94vw,650px);max-height:min(66svh,650px);overflow:auto;text-align:left;padding:clamp(24px,6vw,48px);color:var(--ink);background:repeating-linear-gradient(90deg,#0000 0 4px,#a17b3d09 4px 5px),linear-gradient(145deg,#fff9eb,#f0dfc2);border:5px double #d4a56e;border-radius:8px 16px 8px 16px;box-shadow:0 22px 55px #0007;line-height:1.52;font:400 clamp(1.3rem,4.2vw,1.65rem) var(--script);white-space:pre-line}.letter .sig{color:#c64e89;font-size:2rem}
 .final-stars{font-size:2rem;letter-spacing:.4em;color:var(--gold);animation:float 3s ease-in-out infinite}
 #nav{position:fixed;z-index:9;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 12px}#nav button{min-width:104px}#nav .primary{background:linear-gradient(135deg,#a9578a,#69447f);border-color:#efd49a}
@@ -239,8 +260,26 @@ h1,h2{color:#ffe6b2;text-shadow:0 0 18px #ff80c477,0 0 38px #a879ff55}
 <g class="sparkle" fill="#fff1bd"><path d="M60 168l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/><path d="M458 206l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
 </svg></div><p id="cakeMessage" aria-live="polite">Close your eyes, make a wish, and tap below to blow out the candles.</p><button id="blow">✧ Blow out the candles ✧</button></section>
 <section class="scene" data-scene="1"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-kavithai" lang="ta"><p>ஆயிரம் பூக்கள் பூத்தாலும்,<br>அதில் தனி அழகு உன் புன்னகை!<br>ஆயிரம் மழைத்துளிகள் விழுந்தாலும்,<br>அதில் தனி அழகு உன் வருகை!</p></div><p class="script">With love, just for you ♡</p></section>
-<section class="scene" data-scene="2"><p class="eyebrow">A wish for every star</p><h2>Birthday Wishes</h2><p class="intro">May every beautiful thing find its way to you.</p><div class="wish-grid">
-<div class="wish-card"><span>🌷</span>May your days bloom with happiness.</div><div class="wish-card"><span>✨</span>May your dreams turn into reality.</div><div class="wish-card"><span>🦋</span>May you always feel free to shine.</div><div class="wish-card"><span>💗</span>May you be surrounded by love and kindness.</div><div class="wish-card"><span>👑</span>May success follow every step you take.</div><div class="wish-card"><span>🌙</span>May life surprise you in the loveliest ways.</div></div></section>
+<section class="scene" data-scene="2"><p class="eyebrow">A wish for every star</p><h2>Birthday Wishes</h2><p class="intro">May every beautiful thing find its way to you.</p><p class="intro wish-instruction">Six little surprises are waiting. Tap each sealed wish and gently scratch to reveal it — one by one. ♡</p><div class="wish-grid" id="wishGrid">
+<button class="wish-card sealed-wish" type="button" data-wish="0"><span>🌷</span><b>Wish 01</b><small>Tap to reveal ✧</small></button>
+<button class="wish-card sealed-wish" type="button" data-wish="1" disabled><span>🔒</span><b>Wish 02</b><small>Unlock the first wish</small></button>
+<button class="wish-card sealed-wish" type="button" data-wish="2" disabled><span>🔒</span><b>Wish 03</b><small>Unlock the second wish</small></button>
+<button class="wish-card sealed-wish" type="button" data-wish="3" disabled><span>🔒</span><b>Wish 04</b><small>Unlock the third wish</small></button>
+<button class="wish-card sealed-wish" type="button" data-wish="4" disabled><span>🔒</span><b>Wish 05</b><small>Unlock the fourth wish</small></button>
+<button class="wish-card sealed-wish" type="button" data-wish="5" disabled><span>🔒</span><b>Wish 06</b><small>The final little surprise</small></button>
+</div><p id="wishProgress" class="script" aria-live="polite">0 of 6 wishes revealed ♡</p></section>
+<div class="scratch-modal" id="scratchModal" aria-hidden="true">
+ <div class="scratch-panel" role="dialog" aria-modal="true" aria-labelledby="scratchTitle">
+  <button class="scratch-close" id="scratchClose" type="button" aria-label="Close wish">×</button>
+  <p class="eyebrow">A little surprise for you</p><h2 id="scratchTitle">Scratch to reveal</h2>
+  <div class="scratch-card" id="scratchCard">
+   <div class="scratch-message" id="scratchMessage"><span id="scratchEmoji">🌷</span><p id="scratchText">Your wish is waiting...</p></div>
+   <canvas id="scratchCanvas" aria-label="Scratch the glitter cover with your finger or mouse to reveal the birthday wish"></canvas>
+  </div>
+  <p class="scratch-help" id="scratchHelp">Use your finger or mouse to gently scratch away the golden glitter. ✨</p>
+  <button class="primary hidden" id="wishNext" type="button">Next wish ✧</button>
+ </div>
+</div>
 <section class="scene envelope-scene" data-scene="3">
  <p class="eyebrow">A little secret, sealed with love</p>
  <h1>A Letter for Princess Varsha</h1>
@@ -303,6 +342,65 @@ document.addEventListener('keydown',e=>{if(!unlocked){if(/^[0-9]$/.test(e.key))a
 function showScene(n){scene=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>{s.classList.toggle('active',i===scene);s.setAttribute('aria-hidden',i===scene?'false':'true')});$('prev').disabled=scene===0;$('next').textContent=scene===3?'Final surprise ✧':'Next ✧';$('next').classList.toggle('hidden',scene===4);$('prev').classList.toggle('hidden',scene===4);if(scene===4){celebrate();popFX(22)}else if(scene===1||scene===2||scene===3){popFX(scene===1?16:10)}}
 function nextScene(){if(scene<scenes.length-1)showScene(scene+1)}function prevScene(){if(scene>0)showScene(scene-1)}
 $('next').addEventListener('click',nextScene);$('prev').addEventListener('click',prevScene);document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',nextScene));
+ const wishTexts=[
+  {emoji:'🌷',text:'May your days bloom with happiness.'},
+  {emoji:'✨',text:'May your dreams turn into reality.'},
+  {emoji:'🦋',text:'May you always feel free to shine.'},
+  {emoji:'💗',text:'May you be surrounded by love and kindness.'},
+  {emoji:'👑',text:'May success follow every step you take.'},
+  {emoji:'🌙',text:'May life surprise you in the loveliest ways.'}
+ ];
+ let activeWish=0,wishScratched=false,scratchDown=false,scratchPixels=0;
+ const wishButtons=Array.from(document.querySelectorAll('[data-wish]'));
+ const scratchModal=$('scratchModal'),scratchCanvas=$('scratchCanvas'),scratchCtx=scratchCanvas.getContext('2d');
+ function paintScratchCover(){
+  const rect=scratchCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  scratchCanvas.width=Math.max(1,Math.round(rect.width*dpr));scratchCanvas.height=Math.max(1,Math.round(rect.height*dpr));
+  scratchCtx.setTransform(dpr,0,0,dpr,0,0);
+  const w=rect.width,h=rect.height,grad=scratchCtx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,'#f8df9a');grad.addColorStop(.48,'#c58bcb');grad.addColorStop(1,'#f4c2d8');
+  scratchCtx.globalCompositeOperation='source-over';scratchCtx.fillStyle=grad;scratchCtx.fillRect(0,0,w,h);
+  scratchCtx.fillStyle='#fff8e8';scratchCtx.font='600 19px Georgia';scratchCtx.textAlign='center';scratchCtx.fillText('✧  SCRATCH HERE  ✧',w/2,h/2+7);
+  scratchCtx.font='28px Georgia';scratchCtx.fillText('✦',w/2,42);scratchCtx.fillText('✧',w/2- w*.34,h-25);scratchCtx.fillText('✧',w/2+w*.34,h-25);
+  scratchCtx.globalCompositeOperation='destination-out';scratchPixels=0;wishScratched=false;$('wishNext').classList.add('hidden');
+ }
+ function openWish(index){
+  activeWish=index;const item=wishTexts[index];
+  $('scratchEmoji').textContent=item.emoji;$('scratchText').textContent=item.text;
+  $('scratchTitle').textContent='Wish '+String(index+1).padStart(2,'0')+' of 06';
+  $('scratchHelp').textContent='Use your finger or mouse to gently scratch away the golden glitter. ✨';
+  scratchModal.classList.add('open');scratchModal.setAttribute('aria-hidden','false');
+  requestAnimationFrame(paintScratchCover);popFX(12);
+ }
+ function scratchAt(e){
+  if(!scratchDown||wishScratched)return;
+  const rect=scratchCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  scratchCtx.globalCompositeOperation='destination-out';scratchCtx.beginPath();scratchCtx.arc(x,y,19,0,Math.PI*2);scratchCtx.fill();scratchPixels++;
+  if(scratchPixels>34)revealWish();
+ }
+ function revealWish(){
+  if(wishScratched)return;wishScratched=true;scratchDown=false;
+  scratchCtx.clearRect(0,0,scratchCanvas.width,scratchCanvas.height);
+  $('scratchHelp').textContent='A little wish, wrapped with love — just for you! ♡';
+  $('wishNext').textContent=activeWish===5?'All wishes revealed! ✧':'Open the next wish ✧';
+  $('wishNext').classList.remove('hidden');popFX(26);
+  wishButtons[activeWish].classList.add('completed');
+  wishButtons[activeWish].innerHTML='<span>'+wishTexts[activeWish].emoji+'</span><b>Wish '+String(activeWish+1).padStart(2,'0')+' ✓</b><small>Revealed with love</small>';
+  const completed=wishButtons.filter(b=>b.classList.contains('completed')).length;
+  $('wishProgress').textContent=completed+' of 6 wishes revealed ♡';
+  if(activeWish<5){wishButtons[activeWish+1].disabled=false;wishButtons[activeWish+1].innerHTML='<span>'+wishTexts[activeWish+1].emoji+'</span><b>Wish '+String(activeWish+2).padStart(2,'0')+'</b><small>Tap to reveal ✧</small>'}
+ }
+ wishButtons.forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)openWish(Number(b.dataset.wish))}));
+ scratchCanvas.addEventListener('pointerdown',e=>{if(wishScratched)return;scratchDown=true;scratchCanvas.setPointerCapture(e.pointerId);scratchAt(e)});
+ scratchCanvas.addEventListener('pointermove',scratchAt);
+ ['pointerup','pointercancel','lostpointercapture'].forEach(type=>scratchCanvas.addEventListener(type,()=>{scratchDown=false}));
+ $('scratchClose').addEventListener('click',()=>{scratchDown=false;scratchModal.classList.remove('open');scratchModal.setAttribute('aria-hidden','true')});
+ $('wishNext').addEventListener('click',()=>{
+  scratchModal.classList.remove('open');scratchModal.setAttribute('aria-hidden','true');
+  if(activeWish<5){openWish(activeWish+1)}else{$('wishProgress').textContent='All 6 wishes revealed — every one is yours! ♡';popFX(36)}
+ });
+ window.addEventListener('resize',()=>{if(scratchModal.classList.contains('open')&&!wishScratched)paintScratchCover()});
+
 function popFX(count=18){const flowers=['🌸','🌷','🌺','🌼','💮','🦋','💗','✨'];for(let i=0;i<count;i++){const el=document.createElement('span');el.className=Math.random()>.38?'flower-pop':'glitter-pop';el.textContent=el.className==='flower-pop'?flowers[Math.floor(Math.random()*flowers.length)]:'';el.style.setProperty('--x',(12+Math.random()*76)+'vw');el.style.setProperty('--y',(24+Math.random()*55)+'vh');el.style.setProperty('--dx',((Math.random()-.5)*65)+'vw');el.style.setProperty('--dy',(-15-Math.random()*55)+'vh');el.style.setProperty('--rot',((Math.random()-.5)*520)+'deg');el.style.setProperty('--size',(el.className==='flower-pop'?18+Math.random()*24:3+Math.random()*5)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),1600)}}
 let keyUsed=false;
 $('magicKey').addEventListener('click',()=>{if(keyUsed)return;keyUsed=true;const stage=$('envelopeStage');stage.classList.add('key-turning');$('keyHint').textContent='Turning the little golden key...';popFX(14);setTimeout(()=>{stage.classList.add('opened');$('keyHint').textContent='The letter is yours, Princess Varsha. ♡';$('letterContinue').classList.remove('hidden');popFX(30)},850)});
