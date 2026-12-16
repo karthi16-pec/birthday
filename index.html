@@ -32,10 +32,20 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 /* welcome */
 .welcome-crown{font-size:4rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 18px #efd49a88)}
 /* cake */
-.cake-wrap{width:min(94vw,520px);filter:drop-shadow(0 22px 24px #08041177);animation:cakeIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.cake-wrap{width:min(94vw,560px);perspective:1100px;filter:drop-shadow(0 28px 30px #08041188);animation:cakeIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cakeIn{from{opacity:0;transform:translateY(65px) scale(.8)}to{opacity:1;transform:none}}
-#cakeSvg{width:100%;max-height:53svh;overflow:visible}.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s infinite alternate}.candles-out .flame{animation:snuff .5s forwards}@keyframes snuff{to{opacity:0;transform:scale(0)}}
-.candle-glow{animation:glow 1.2s infinite alternate}@keyframes glow{to{opacity:.35;transform:scale(.82)}}
+#cakeSvg{display:block;width:100%;max-height:56svh;overflow:visible;transform:rotateX(5deg);transform-origin:50% 80%}
+#cakeSvg .cake-top{filter:url(#cakeShadow)}
+#cakeSvg .cake-side{stroke:#fff6;stroke-width:1.2}
+#cakeSvg .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s infinite alternate}
+#cakeSvg .candles-out .flame{animation:snuff .5s forwards}
+#cakeSvg .candles-out .candle-glow{opacity:0}
+@keyframes snuff{to{opacity:0;transform:scale(0)}}
+#cakeSvg .candle-glow{animation:glow 1.2s infinite alternate}
+@keyframes glow{to{opacity:.35;transform:scale(.82)}}
+#cakeSvg .drip{filter:url(#softCakeShadow)}
+#cakeSvg .sparkle{transform-box:fill-box;transform-origin:center;animation:sparkle 2.2s ease-in-out infinite}
+@keyframes sparkle{50%{opacity:.35;transform:scale(.72)}}
 #cakeMessage{min-height:1.4em;color:#f9dfeb;font-style:italic}
 /* photo heart */
 .photo-heart{width:min(84vw,390px);aspect-ratio:1.08;position:relative;filter:drop-shadow(0 0 24px #e85c9a88);animation:heartPulse 2.8s ease-in-out infinite}
@@ -59,14 +69,27 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 #nav{position:fixed;z-index:9;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 12px}#nav button{min-width:104px}#nav .primary{background:linear-gradient(135deg,#a9578a,#69447f);border-color:#efd49a}
 #sound{min-width:100px}
 .hidden{display:none!important}
-@media(max-width:520px){.scene{padding:70px 14px 100px;gap:13px}.gate-card{padding:24px 16px}.key{width:62px;height:62px}.keypad{gap:9px}.wish-grid{gap:9px}.wish-card{padding:14px 9px;font-size:1rem}.letter{max-height:62svh}#nav{gap:7px}#nav button{min-width:0;padding:9px 14px;font-size:.98rem}.topbar{right:12px}}
+@media(max-width:520px){.scene{padding:70px 14px max(100px,calc(88px + env(safe-area-inset-bottom)));gap:13px;min-height:100svh}.gate-card{padding:24px 16px}.key{width:62px;height:62px}.keypad{gap:9px}.wish-grid{gap:9px}.wish-card{padding:14px 9px;font-size:1rem}.letter{max-height:62svh}#nav{gap:7px}#nav button{min-width:0;padding:9px 14px;font-size:.98rem}.cake-wrap{width:min(96vw,480px)}#cakeSvg{max-height:45svh}.topbar{right:12px}}
 @media(max-height:700px){.scene{padding-top:58px;padding-bottom:88px;gap:9px}#cakeSvg{max-height:42svh}.photo-heart{width:min(68vw,310px)}.letter{max-height:55svh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.song-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:#10091ddd;backdrop-filter:blur(12px)}
+.song-modal.hidden{display:none!important}.song-panel{position:relative;width:min(94vw,760px);padding:26px 22px 22px;border:1px solid #efd49a88;border-radius:24px;background:linear-gradient(145deg,#51345f,#21132f);box-shadow:0 28px 90px #000b}
+.song-panel h2{font-size:clamp(2rem,6vw,3.2rem)}.song-credit{margin:6px 0 16px;color:#f6dce8;font-size:1rem}
+.song-close{position:absolute;top:10px;right:10px;width:42px;height:42px;padding:0;font-size:1.8rem;line-height:1}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#080510;box-shadow:0 12px 34px #0008}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.song-link{display:inline-block;margin-top:14px;color:#ffe7b4;text-decoration:underline;text-underline-offset:4px;font-size:1rem}
+#songOpen{background:linear-gradient(135deg,#9e5b89,#684779);border-color:#efd49a}
+@media(max-width:520px){.topbar{left:10px;right:10px;justify-content:flex-end;gap:6px}.topbar button{padding:8px 10px;font-size:.78rem;min-height:38px}.song-modal{padding:10px}.song-panel{padding:56px 12px 16px;border-radius:18px}.song-credit{font-size:.92rem}}
+@media(max-height:650px){.song-panel{max-height:96svh;overflow:auto}.video-frame{max-height:52svh}}
 </style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas><div class="frame" aria-hidden="true"></div><div class="butterfly one" aria-hidden="true">🦋</div><div class="butterfly two" aria-hidden="true">🦋</div>
-<div class="topbar"><button id="sound" type="button" aria-pressed="false">♫ Sound off</button></div>
+<div class="topbar"><button id="songOpen" type="button">♡ Vennilavu Saaral</button><button id="sound" type="button" aria-pressed="false">♫ Sound off</button></div>
+<div id="songModal" class="song-modal hidden" role="dialog" aria-modal="true" aria-labelledby="songTitle">
+ <div class="song-panel"><button id="songClose" class="song-close" type="button" aria-label="Close song player">×</button><p class="eyebrow">A little music for the princess</p><h2 id="songTitle">Vennilavu Saaral</h2><p class="song-credit">From Amaran · Official video by Saregama Tamil</p><div class="video-frame"><iframe id="songFrame" title="Vennilavu Saaral from Amaran - official Saregama Tamil video" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="song-link" href="https://www.youtube.com/watch?v=WDBTIkjGzP0" target="_blank" rel="noopener">Open official video on YouTube ↗</a></div>
+</div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card" id="gateCard">
   <div class="crown" aria-hidden="true">♕</div><p class="eyebrow">A royal surprise awaits</p><h1 id="gateTitle">A Secret Garden</h1>
@@ -83,38 +106,80 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 <main id="experience" aria-hidden="true">
 <section class="scene active" data-scene="0"><div class="welcome-crown">♕</div><p class="eyebrow">A little magic, made just for you</p><h1>Welcome, Princess Varsha</h1><p class="intro">Tonight, the stars shine a little brighter, the flowers bloom a little sweeter, and a whole fairytale is waiting to celebrate you.</p><div class="script">Your magical day begins here ✦</div><button class="primary" data-next>Enter the fairytale ✧</button></section>
 <section class="scene" data-scene="1"><p class="eyebrow">A royal celebration</p><h2>Make a Wish, Varsha!</h2><p class="intro">Two tiers of sweetness, a crown of gold, and little lights for all the dreams in your heart.</p>
-<div class="cake-wrap"><svg id="cakeSvg" viewBox="0 0 420 390" role="img" aria-label="A two-tier pink and lavender princess birthday cake with a golden crown and glowing candles">
+<div class="cake-wrap"><svg id="cakeSvg" viewBox="0 0 520 450" role="img" aria-label="A realistic three-dimensional pink and lavender princess birthday cake with gold crown, pearl decorations and glowing candles">
 <defs>
- <linearGradient id="cakePink" x2="1" y2="1"><stop stop-color="#ffe2ed"/><stop offset=".5" stop-color="#e98fb9"/><stop offset="1" stop-color="#b45b91"/></linearGradient>
- <linearGradient id="cakeLav" x2="1" y2="1"><stop stop-color="#eadbff"/><stop offset=".55" stop-color="#ad8bd5"/><stop offset="1" stop-color="#76519d"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset=".5" stop-color="#d7a94e"/><stop offset="1" stop-color="#fff0b9"/></linearGradient>
- <radialGradient id="flameGlow"><stop stop-color="#ffe99a" stop-opacity=".8"/><stop offset="1" stop-color="#ffbe45" stop-opacity="0"/></radialGradient>
- </defs>
- <ellipse cx="210" cy="352" rx="174" ry="20" fill="#12091f" opacity=".35"/><ellipse cx="210" cy="340" rx="176" ry="20" fill="url(#gold)"/><ellipse cx="210" cy="334" rx="166" ry="17" fill="#fff0d7"/>
- <!-- bottom tier -->
- <path d="M72 218 Q210 240 348 218 V318 Q210 352 72 318Z" fill="url(#cakePink)" stroke="#efd49a" stroke-width="3"/>
- <ellipse cx="210" cy="218" rx="138" ry="27" fill="#f7c8dd" stroke="#efd49a" stroke-width="3"/>
- <path d="M73 220 Q95 253 116 224 Q138 260 160 226 Q182 258 204 225 Q226 258 248 225 Q270 258 292 224 Q319 254 347 220" fill="none" stroke="#fff0e9" stroke-width="8" stroke-linecap="round"/>
- <path d="M87 274 Q210 300 333 274" fill="none" stroke="#fff0e9" stroke-width="3" opacity=".8"/>
- <!-- upper tier -->
- <path d="M119 123 Q210 140 301 123 V220 Q210 246 119 220Z" fill="url(#cakeLav)" stroke="#efd49a" stroke-width="3"/>
- <ellipse cx="210" cy="123" rx="91" ry="20" fill="#e8d9fb" stroke="#efd49a" stroke-width="3"/>
- <path d="M120 125 Q137 151 153 128 Q170 153 187 128 Q204 153 221 128 Q238 153 255 128 Q273 151 300 125" fill="none" stroke="#fff2ec" stroke-width="7" stroke-linecap="round"/>
- <!-- ribbons and pearl garlands -->
- <path d="M75 298 Q210 329 345 298" fill="none" stroke="url(#gold)" stroke-width="5"/>
- <path d="M120 197 Q210 222 300 197" fill="none" stroke="url(#gold)" stroke-width="4"/>
- <g fill="#fff4e9" stroke="#d8a4b9" stroke-width="1"><circle cx="105" cy="284" r="5"/><circle cx="140" cy="294" r="5"/><circle cx="175" cy="300" r="5"/><circle cx="210" cy="302" r="5"/><circle cx="245" cy="300" r="5"/><circle cx="280" cy="294" r="5"/><circle cx="315" cy="284" r="5"/><circle cx="150" cy="185" r="4"/><circle cx="180" cy="192" r="4"/><circle cx="210" cy="194" r="4"/><circle cx="240" cy="192" r="4"/><circle cx="270" cy="185" r="4"/></g>
- <!-- small blossoms -->
- <g fill="#fff1f4" stroke="#d88aad" stroke-width="1.5"><g transform="translate(105 238)"><circle cy="-8" r="7"/><circle cx="8" cy="-2" r="7"/><circle cx="5" cy="7" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="-8" cy="-2" r="7"/><circle r="4" fill="url(#gold)"/></g><g transform="translate(315 239)"><circle cy="-8" r="7"/><circle cx="8" cy="-2" r="7"/><circle cx="5" cy="7" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="-8" cy="-2" r="7"/><circle r="4" fill="url(#gold)"/></g><g transform="translate(155 145)"><circle cy="-6" r="5"/><circle cx="6" cy="0" r="5"/><circle cy="6" r="5"/><circle cx="-6" cy="0" r="5"/><circle r="3" fill="url(#gold)"/></g><g transform="translate(265 145)"><circle cy="-6" r="5"/><circle cx="6" cy="0" r="5"/><circle cy="6" r="5"/><circle cx="-6" cy="0" r="5"/><circle r="3" fill="url(#gold)"/></g></g>
- <!-- crown -->
- <path d="M176 92 L181 43 L205 69 L211 27 L231 69 L255 43 L260 94Z" fill="url(#gold)" stroke="#fff0b9" stroke-width="3"/><path d="M181 91H256V101H181Z" fill="url(#gold)" stroke="#fff0b9" stroke-width="2"/><g fill="#f7b6d1" stroke="#fff0b9" stroke-width="1.5"><circle cx="181" cy="43" r="5"/><circle cx="211" cy="27" r="6"/><circle cx="255" cy="43" r="5"/><circle cx="211" cy="82" r="5"/></g>
- <!-- candles -->
- <g id="candles">
- <g transform="translate(160 99)"><ellipse class="candle-glow" cx="0" cy="-14" rx="19" ry="25" fill="url(#flameGlow)"/><rect x="-5" y="-10" width="10" height="39" rx="3" fill="#fff0e9" stroke="#d9a4c2"/><path d="M-5 1h10M-5 13h10" stroke="#d47ca9" stroke-width="3"/><path class="flame" d="M0-14C-15-1-7 8 0 8C8 7 13-2 0-14Z" fill="#ffb342"/><path d="M0-8C-6 0-2 4 0 4C4 2 5-2 0-8Z" fill="#fff4b3"/></g>
- <g transform="translate(210 91)"><ellipse class="candle-glow" cx="0" cy="-14" rx="19" ry="25" fill="url(#flameGlow)"/><rect x="-5" y="-10" width="10" height="39" rx="3" fill="#fff0e9" stroke="#d9a4c2"/><path d="M-5 1h10M-5 13h10" stroke="#d47ca9" stroke-width="3"/><path class="flame" d="M0-14C-15-1-7 8 0 8C8 7 13-2 0-14Z" fill="#ffb342"/><path d="M0-8C-6 0-2 4 0 4C4 2 5-2 0-8Z" fill="#fff4b3"/></g>
- <g transform="translate(260 99)"><ellipse class="candle-glow" cx="0" cy="-14" rx="19" ry="25" fill="url(#flameGlow)"/><rect x="-5" y="-10" width="10" height="39" rx="3" fill="#fff0e9" stroke="#d9a4c2"/><path d="M-5 1h10M-5 13h10" stroke="#d47ca9" stroke-width="3"/><path class="flame" d="M0-14C-15-1-7 8 0 8C8 7 13-2 0-14Z" fill="#ffb342"/><path d="M0-8C-6 0-2 4 0 4C4 2 5-2 0-8Z" fill="#fff4b3"/></g>
- </g>
- </svg></div><p id="cakeMessage" aria-live="polite">Close your eyes, make a wish, and tap below to blow out the candles.</p><button id="blow">✧ Blow out the candles ✧</button></section>
+ <linearGradient id="velvetPink" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#8f3f70"/><stop offset=".18" stop-color="#d978a7"/><stop offset=".48" stop-color="#ffd5e5"/><stop offset=".7" stop-color="#d77ca8"/><stop offset="1" stop-color="#71345f"/></linearGradient>
+ <linearGradient id="velvetLav" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#63427f"/><stop offset=".22" stop-color="#a982ce"/><stop offset=".52" stop-color="#f0e3ff"/><stop offset=".78" stop-color="#b28bd5"/><stop offset="1" stop-color="#51346f"/></linearGradient>
+ <linearGradient id="frosting" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9fb"/><stop offset=".45" stop-color="#f8dce8"/><stop offset="1" stop-color="#d98eb4"/></linearGradient>
+ <linearGradient id="lavFrost" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaff"/><stop offset=".55" stop-color="#e8d8fa"/><stop offset="1" stop-color="#b994d8"/></linearGradient>
+ <linearGradient id="gold3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8d7"/><stop offset=".25" stop-color="#d7a64c"/><stop offset=".48" stop-color="#fff0ae"/><stop offset=".72" stop-color="#a86f2d"/><stop offset="1" stop-color="#f9dfa0"/></linearGradient>
+ <linearGradient id="candleWax" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a94e7d"/><stop offset=".28" stop-color="#fff8f0"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#c77ba0"/></linearGradient>
+ <radialGradient id="candleAura"><stop stop-color="#ffe9a1" stop-opacity=".85"/><stop offset="1" stop-color="#ffb947" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cakeSpot"><stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="cakeShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="softCakeShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="sugarSpecks" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="1" fill="#fff" opacity=".42"/><circle cx="19" cy="18" r=".8" fill="#fff" opacity=".28"/></pattern>
+</defs>
+<!-- A broad reflective cake stand gives the tiers a grounded 3-D base. -->
+<ellipse cx="260" cy="404" rx="214" ry="27" fill="#10091c" opacity=".5"/>
+<path d="M46 381 Q260 420 474 381 L457 405 Q260 440 63 405Z" fill="url(#gold3d)" stroke="#fff0b8" stroke-width="2"/>
+<ellipse cx="260" cy="381" rx="214" ry="28" fill="#fff0d4" stroke="url(#gold3d)" stroke-width="7"/>
+<ellipse cx="260" cy="377" rx="196" ry="19" fill="#fffaf0" opacity=".95"/>
+<ellipse cx="260" cy="390" rx="185" ry="13" fill="#d8a85e" opacity=".22"/>
+<!-- lower tier: curved sidewall, oval top, soft icing edge -->
+<g class="cake-top" filter="url(#cakeShadow)">
+ <path class="cake-side" d="M76 247 Q260 287 444 247 L444 359 Q260 414 76 359Z" fill="url(#velvetPink)"/>
+ <path d="M76 247 Q260 287 444 247 L444 359 Q260 414 76 359Z" fill="url(#sugarSpecks)" opacity=".6"/>
+ <path d="M76 254 Q260 294 444 254" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4"/>
+ <ellipse cx="260" cy="247" rx="184" ry="37" fill="url(#frosting)" stroke="#fff5" stroke-width="2"/>
+ <path class="drip" d="M78 252 Q98 265 115 254 Q130 248 139 270 Q150 284 161 258 Q177 249 189 272 Q202 287 214 259 Q228 250 240 274 Q252 286 265 257 Q280 248 291 270 Q305 282 319 257 Q334 247 346 270 Q360 282 373 256 Q405 265 442 252 L442 271 Q414 280 398 267 Q385 297 370 273 Q354 256 343 283 Q328 301 314 275 Q300 257 288 284 Q273 302 258 276 Q244 257 231 283 Q216 300 201 275 Q188 257 175 282 Q160 298 146 275 Q132 256 120 279 Q104 293 91 270 L78 268Z" fill="url(#frosting)"/>
+ <path d="M90 310 Q260 350 430 310" fill="none" stroke="#ffe9f2" stroke-width="3" opacity=".6"/>
+ <path d="M88 340 Q260 380 432 340" fill="none" stroke="#8c416d" stroke-width="2" opacity=".25"/>
+ <path d="M84 296 Q260 337 436 296" fill="none" stroke="url(#gold3d)" stroke-width="5"/>
+ <path d="M84 299 Q260 340 436 299" fill="none" stroke="#fff1c7" stroke-width="1.4"/>
+</g>
+<!-- upper tier -->
+<g class="cake-top">
+ <path class="cake-side" d="M139 143 Q260 172 381 143 L381 248 Q260 283 139 248Z" fill="url(#velvetLav)"/>
+ <path d="M139 143 Q260 172 381 143 L381 248 Q260 283 139 248Z" fill="url(#sugarSpecks)" opacity=".65"/>
+ <path d="M145 157 Q260 188 375 157" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+ <ellipse cx="260" cy="143" rx="121" ry="27" fill="url(#lavFrost)" stroke="#fff7" stroke-width="2"/>
+ <path class="drip" d="M141 148 Q158 160 174 149 Q189 141 199 163 Q210 176 222 151 Q238 143 249 164 Q261 176 273 150 Q288 142 299 163 Q312 176 325 150 Q345 158 379 147 L379 164 Q357 174 344 160 Q330 184 317 164 Q304 148 292 169 Q278 185 265 163 Q251 148 239 168 Q225 184 212 162 Q198 147 186 167 Q172 182 160 159 L141 159Z" fill="url(#lavFrost)"/>
+ <path d="M151 211 Q260 240 369 211" fill="none" stroke="#f8eaff" stroke-width="2.5" opacity=".65"/>
+ <path d="M145 231 Q260 261 375 231" fill="none" stroke="url(#gold3d)" stroke-width="4"/>
+</g>
+<!-- gold piped borders and pearls -->
+<g fill="none" stroke="url(#gold3d)" stroke-width="4"><path d="M78 258 Q260 300 442 258"/><path d="M141 151 Q260 180 379 151"/></g>
+<g fill="#fff9f2" stroke="#d7a5bd" stroke-width="1.3">
+ <g><circle cx="105" cy="320" r="6"/><circle cx="139" cy="330" r="6"/><circle cx="174" cy="338" r="6"/><circle cx="210" cy="344" r="6"/><circle cx="246" cy="347" r="6"/><circle cx="282" cy="347" r="6"/><circle cx="318" cy="341" r="6"/><circle cx="354" cy="332" r="6"/><circle cx="390" cy="320" r="6"/></g>
+ <g><circle cx="174" cy="220" r="4.8"/><circle cx="202" cy="226" r="4.8"/><circle cx="231" cy="230" r="4.8"/><circle cx="260" cy="232" r="4.8"/><circle cx="289" cy="230" r="4.8"/><circle cx="318" cy="226" r="4.8"/><circle cx="346" cy="220" r="4.8"/></g>
+</g>
+<!-- delicate piped rosettes and edible flowers -->
+<g stroke="#d18aac" stroke-width="1.5">
+ <g transform="translate(119 284)" fill="#fff5f7"><ellipse cy="-10" rx="7" ry="11"/><ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(60 9 -3)"/><ellipse cx="6" cy="8" rx="7" ry="11" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="7" ry="11" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(300 -9 -3)"/><circle r="4" fill="url(#gold3d)"/></g>
+ <g transform="translate(401 284)" fill="#fff5f7"><ellipse cy="-10" rx="7" ry="11"/><ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(60 9 -3)"/><ellipse cx="6" cy="8" rx="7" ry="11" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="7" ry="11" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(300 -9 -3)"/><circle r="4" fill="url(#gold3d)"/></g>
+ <g transform="translate(173 184)" fill="#fff5f7"><circle cy="-6" r="6"/><circle cx="6" cy="0" r="6"/><circle cy="6" r="6"/><circle cx="-6" cy="0" r="6"/><circle r="3" fill="url(#gold3d)"/></g>
+ <g transform="translate(347 184)" fill="#fff5f7"><circle cy="-6" r="6"/><circle cx="6" cy="0" r="6"/><circle cy="6" r="6"/><circle cx="-6" cy="0" r="6"/><circle r="3" fill="url(#gold3d)"/></g>
+</g>
+<!-- tiny gold leaf accents -->
+<g fill="url(#gold3d)" stroke="#fff0c1" stroke-width="1"><path d="M145 303q-18-20-24-4q10 15 24 4m0 0q20-20 24-4q-10 15-24 4"/><path d="M375 303q-18-20-24-4q10 15 24 4m0 0q20-20 24-4q-10 15-24 4"/></g>
+<!-- princess crown, with gem details -->
+<g filter="url(#goldGlow)">
+ <path d="M219 105 L225 57 L244 78 L260 27 L277 78 L297 57 L303 106Z" fill="url(#gold3d)" stroke="#fff2c1" stroke-width="3"/>
+ <path d="M222 100 Q260 108 300 100 L302 116 Q260 127 220 116Z" fill="url(#gold3d)" stroke="#fff1bd" stroke-width="2"/>
+ <path d="M229 110 Q260 117 293 110" fill="none" stroke="#fff8d8" stroke-width="2"/>
+ <g fill="#f6a9c9" stroke="#fff0c0" stroke-width="2"><circle cx="225" cy="57" r="6"/><circle cx="260" cy="27" r="7"/><circle cx="297" cy="57" r="6"/></g>
+ <path d="M250 86l10-13 10 13-10 12Z" fill="#bce7ff" stroke="#fff" stroke-width="1.5"/>
+</g>
+<!-- three candles in front of crown -->
+<g id="candles">
+ <g transform="translate(218 112)"><ellipse class="candle-glow" cx="0" cy="-15" rx="23" ry="29" fill="url(#candleAura)"/><rect x="-7" y="-7" width="14" height="43" rx="5" fill="url(#candleWax)" stroke="#d7a4bd"/><path d="M-6 2h12M-6 16h12M-6 29h12" stroke="#d98ab0" stroke-width="3"/><path d="M0-9v-5" stroke="#3b2635" stroke-width="2"/><path class="flame" d="M0-35C-17-16-10-5 0-5C10-5 17-17 0-35Z" fill="#ffb43d"/><path d="M0-28C-7-17-3-11 0-10C5-12 7-19 0-28Z" fill="#fff6bd"/></g>
+ <g transform="translate(260 105)"><ellipse class="candle-glow" cx="0" cy="-15" rx="23" ry="29" fill="url(#candleAura)"/><rect x="-7" y="-7" width="14" height="43" rx="5" fill="url(#candleWax)" stroke="#d7a4bd"/><path d="M-6 2h12M-6 16h12M-6 29h12" stroke="#d98ab0" stroke-width="3"/><path d="M0-9v-5" stroke="#3b2635" stroke-width="2"/><path class="flame" d="M0-35C-17-16-10-5 0-5C10-5 17-17 0-35Z" fill="#ffb43d"/><path d="M0-28C-7-17-3-11 0-10C5-12 7-19 0-28Z" fill="#fff6bd"/></g>
+ <g transform="translate(302 112)"><ellipse class="candle-glow" cx="0" cy="-15" rx="23" ry="29" fill="url(#candleAura)"/><rect x="-7" y="-7" width="14" height="43" rx="5" fill="url(#candleWax)" stroke="#d7a4bd"/><path d="M-6 2h12M-6 16h12M-6 29h12" stroke="#d98ab0" stroke-width="3"/><path d="M0-9v-5" stroke="#3b2635" stroke-width="2"/><path class="flame" d="M0-35C-17-16-10-5 0-5C10-5 17-17 0-35Z" fill="#ffb43d"/><path d="M0-28C-7-17-3-11 0-10C5-12 7-19 0-28Z" fill="#fff6bd"/></g>
+</g>
+<g class="sparkle" fill="#fff1bd"><path d="M60 168l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/><path d="M458 206l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
+</svg></div>ssage" aria-live="polite">Close your eyes, make a wish, and tap below to blow out the candles.</p><button id="blow">✧ Blow out the candles ✧</button></section>
 <section class="scene" data-scene="2"><p class="eyebrow">A little piece of my heart</p><h2>For You, Varsha</h2><div class="photo-heart" id="photoHeart">
 <svg viewBox="0 0 320 300" aria-hidden="true"><defs><clipPath id="photoClip"><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z"/></clipPath><linearGradient id="heartLine" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset=".5" stop-color="#e9a6cb"/><stop offset="1" stop-color="#c8afe8"/></linearGradient></defs><path d="M160 282 C45 205 8 145 19 83 C30 17 115 5 160 77 C205 5 290 17 301 83 C312 145 275 205 160 282Z" fill="#6e3a75" stroke="url(#heartLine)" stroke-width="7"/><path d="M160 266 C55 196 26 140 34 87 C43 32 111 24 160 96 C209 24 277 32 286 87 C294 140 265 196 160 266Z" fill="none" stroke="#fff4e8" stroke-width="2" stroke-dasharray="3 8"/></svg>
 <img id="varshaPhoto" alt="Varsha's photograph"><div class="photo-placeholder"><span style="font-size:2.3rem">♡</span><strong>Her beautiful smile belongs here</strong><span style="font-size:.92rem">Add the original photo to complete this heart.</span></div></div><label class="upload-label photo-change">Choose or change photo<input id="photoInput" type="file" accept="image/*"></label><p class="caption">Your selected photo is saved on this device, so it stays here when you reopen the page. ♡</p></section>
@@ -172,6 +237,12 @@ function getAudio(){if(!audio){const C=window.AudioContext||window.webkitAudioCo
 function playNotes(notes){if(!soundOn)return;const ac=getAudio();if(!ac)return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.15)})}
 function musicLoop(){if(!soundOn)return;playNotes([392,523,659,784]);musicTimer=setTimeout(()=>{playNotes([349,440,523,698]);musicTimer=setTimeout(musicLoop,3100)},1600)}
 $('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ Sound on':'♫ Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){getAudio();musicLoop()}else{clearTimeout(musicTimer)}});
+const songModal=$('songModal'),songFrame=$('songFrame');
+function openSong(){if(soundOn){soundOn=false;clearTimeout(musicTimer);$('sound').textContent='♫ Sound off';$('sound').setAttribute('aria-pressed','false')}songModal.classList.remove('hidden');songFrame.src='https://www.youtube-nocookie.com/embed/WDBTIkjGzP0?autoplay=1&rel=0&playsinline=1';$('songClose').focus()}
+function closeSong(){songModal.classList.add('hidden');songFrame.src='';$('songOpen').focus()}
+$('songOpen').addEventListener('click',openSong);$('songClose').addEventListener('click',closeSong);
+songModal.addEventListener('click',e=>{if(e.target===songModal)closeSong()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!songModal.classList.contains('hidden'))closeSong()});
 /* Lightweight starfield and celebratory confetti, scaled for high-DPI screens. */
 const canvas=$('stars'),ctx=canvas.getContext('2d');let stars=[];function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(90,Math.floor(innerWidth*innerHeight/9500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.6,p:Math.random()*6}))}window.addEventListener('resize',resize);resize();let last=0;
 function draw(t){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(t/950+s.p));ctx.fillStyle='#ffe6b5';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;confettiPieces=confettiPieces.filter(p=>p.life-->0&&p.y<innerHeight+30);confettiPieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle='hsl('+p.hue+' 75% 75%)';ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.7);ctx.restore()});if(!reduced)requestAnimationFrame(draw)}if(!reduced)requestAnimationFrame(draw);else draw(0);
