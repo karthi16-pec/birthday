@@ -137,10 +137,7 @@ h1,h2{margin:0;color:var(--gold);font:400 clamp(2.7rem,9vw,5rem)/1.12 var(--scri
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas><div class="frame" aria-hidden="true"></div><div class="butterfly one" aria-hidden="true">🦋</div><div class="butterfly two" aria-hidden="true">🦋</div>
-<div class="topbar"><button id="songOpen" type="button">▶ Play Vennilavu Saaral</button><button id="sound" type="button" aria-pressed="false">♫ Sound off</button></div>
-<div id="songModal" class="song-modal hidden" role="region" aria-label="Birthday music player">
- <div class="song-panel"><button id="songClose" class="song-close" type="button" aria-label="Close song player">×</button><p class="eyebrow">A little music for the princess</p><h2 id="songTitle">Vennilavu Saaral</h2><p class="song-credit">From Amaran · Saregama Tamil · Tap play if your browser pauses autoplay</p><div class="video-frame"><iframe id="songFrame" title="Vennilavu Saaral from Amaran - official Saregama Tamil video" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="song-link" href="https://www.youtube.com/watch?v=t-0DiScLUl8" target="_blank" rel="noopener">If the player does not start, tap here to play the official song on YouTube ↗</a></div>
-</div>
+<div class="topbar"><button id="sound" type="button" aria-pressed="false">♫ Music on</button></div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gate-card" id="gateCard">
   <div class="crown" aria-hidden="true">♕</div><p class="eyebrow">A royal surprise awaits</p><h1 id="gateTitle">A Secret Garden</h1>
@@ -287,7 +284,7 @@ Your Special Person <span class="sig">♥</span></div>
 const PASS='1612';let entered='',scene=0,unlocked=false,candlesOut=false,soundOn=false,audio=null,musicTimer=null;
 const $=id=>document.getElementById(id),scenes=Array.from(document.querySelectorAll('.scene')),gate=$('gate'),gateCard=$('gateCard'),gateError=$('gateError'),dots=Array.from($('dots').children),nav=$('nav'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderDots(){dots.forEach((d,i)=>d.classList.toggle('filled',i<entered.length))}
-function unlock(){startBirthdaySong();unlocked=true;const burst=document.createElement('div');burst.className='unlock-burst';gate.appendChild(burst);setTimeout(()=>{gate.classList.add('unlocking');$('experience').setAttribute('aria-hidden','false');nav.classList.remove('hidden');showScene(0);},reduced?20:650);setTimeout(()=>{gate.style.display='none';},reduced?40:1500)}
+function unlock(){startAmbientBgm();unlocked=true;const burst=document.createElement('div');burst.className='unlock-burst';gate.appendChild(burst);setTimeout(()=>{gate.classList.add('unlocking');$('experience').setAttribute('aria-hidden','false');nav.classList.remove('hidden');showScene(0);},reduced?20:650);setTimeout(()=>{gate.style.display='none';},reduced?40:1500)}
 function checkCode(){if(entered===PASS){gateError.textContent='The magic is opening...';unlock();return}gateCard.classList.remove('shake');void gateCard.offsetWidth;gateCard.classList.add('shake');gateError.textContent='That little key did not work. Try again, princess ♡';entered='';renderDots()}
 function addDigit(n){if(unlocked||entered.length>=4)return;entered+=n;renderDots();if(entered.length===4)checkCode()}
 document.querySelectorAll('[data-digit]').forEach(b=>b.addEventListener('click',()=>addDigit(b.dataset.digit)));
@@ -316,28 +313,33 @@ $('restart').addEventListener('click',()=>{candlesOut=false;$('candles').classLi
 function getAudio(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==='suspended')audio.resume();return audio}
 function playNotes(notes){if(!soundOn)return;const ac=getAudio();if(!ac)return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.15)})}
 function musicLoop(){if(!soundOn)return;playNotes([392,523,659,784]);musicTimer=setTimeout(()=>{playNotes([349,440,523,698]);musicTimer=setTimeout(musicLoop,3100)},1600)}
-$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ Music on':'♫ Music off';$('sound').setAttribute('aria-pressed',String(soundOn));if(youtubePlayer&&youtubePlaying){try{if(soundOn)youtubePlayer.unMute();else youtubePlayer.mute()}catch(error){}}else if(soundOn){primeAudio();startAmbientBgm()}else stopAmbientBgm()});
-const songModal=$('songModal'),songFrame=$('songFrame');
-const officialSongUrl='https://www.youtube.com/embed/2g9zQp0jruM?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1';
-let youtubePlayer=null,ytApiRequested=false,bgmFallbackTimer=null,ambientTimer=null,ambientChord=0,ambientMaster=null,youtubePlaying=false;
-function primeAudio(){try{getAudio();if(audio&&audio.state==='suspended')audio.resume()}catch(error){console.warn('Audio is unavailable',error)}}
+let ambientTimer=null;
 function playAmbientBgm(){
- if(!audio||audio.state!=='running')return;
- if(!ambientMaster){ambientMaster=audio.createGain();ambientMaster.gain.value=.32;const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1250;ambientMaster.connect(filter);filter.connect(audio.destination)}
- const chords=[[196,247,294,392],[175,220,262,349],[147,185,220,294],[165,196,247,330]];
- const notes=chords[ambientChord++%chords.length],now=audio.currentTime;
- notes.forEach((freq,index)=>{const osc=audio.createOscillator(),gain=audio.createGain();osc.type=index===0?'sine':'triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(index===0?.055:.022,now+.55);gain.gain.exponentialRampToValueAtTime(.0001,now+3.8);osc.connect(gain);gain.connect(ambientMaster);osc.start(now);osc.stop(now+3.9)});
- ambientTimer=setTimeout(playAmbientBgm,3000);
+ if(!soundOn)return;
+ const ac=getAudio();if(!ac)return;
+ const progression=[[196,247,294,392],[175,220,262,349],[147,185,220,294],[165,196,247,330]];
+ const chord=progression[Math.floor(Date.now()/3800)%progression.length],now=ac.currentTime;
+ chord.forEach((frequency,index)=>{
+  const oscillator=ac.createOscillator(),gain=ac.createGain();
+  oscillator.type=index===0?'sine':'triangle';oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(index===0?.026:.012,now+.8);
+  gain.gain.setTargetAtTime(.0001,now+3.1,.45);
+  oscillator.connect(gain);gain.connect(ac.destination);oscillator.start(now);oscillator.stop(now+3.8);
+ });
+ ambientTimer=setTimeout(playAmbientBgm,3800);
 }
-function stopAmbientBgm(){clearTimeout(ambientTimer);ambientTimer=null;if(ambientMaster&&audio){ambientMaster.gain.cancelScheduledValues(audio.currentTime);ambientMaster.gain.setTargetAtTime(0,audio.currentTime,.18)}}
-function startAmbientBgm(){if(!audio)return;if(ambientMaster)ambientMaster.gain.setTargetAtTime(.32,audio.currentTime,.2);if(!ambientTimer)playAmbientBgm();soundOn=true;$('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true')}
-function handleYouTubeState(event){if(event.data===1){youtubePlaying=true;clearTimeout(bgmFallbackTimer);stopAmbientBgm();soundOn=true;$('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true')}else if(event.data===0){youtubePlaying=false;if(!ambientTimer)startAmbientBgm()}}
-function loadYouTubeApi(){if(ytApiRequested)return;ytApiRequested=true;window.onYouTubeIframeAPIReady=function(){try{youtubePlayer=new YT.Player('songFrame',{events:{onReady:e=>{try{e.target.playVideo()}catch(error){}},onStateChange:handleYouTubeState,onError:()=>{clearTimeout(bgmFallbackTimer);startAmbientBgm()}}})}catch(error){clearTimeout(bgmFallbackTimer);startAmbientBgm()}};const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>{clearTimeout(bgmFallbackTimer);startAmbientBgm()};document.head.appendChild(script)}
-function startBirthdaySong(){songModal.classList.remove('hidden');primeAudio();songFrame.src=officialSongUrl;loadYouTubeApi();clearTimeout(bgmFallbackTimer);bgmFallbackTimer=setTimeout(()=>{if(!youtubePlayer||!ambientTimer)startAmbientBgm()},6500)}
-function openSong(){songModal.classList.remove('hidden');if(youtubePlayer){try{youtubePlayer.playVideo()}catch(error){}}else{startBirthdaySong()}$('songClose').focus()}
-function closeSong(){songModal.classList.add('hidden');if(youtubePlayer){try{youtubePlayer.pauseVideo()}catch(error){}}youtubePlaying=false;$('songOpen').focus();if(soundOn)startAmbientBgm()}
-$('songOpen').addEventListener('click',openSong);$('songClose').addEventListener('click',closeSong);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!songModal.classList.contains('hidden'))closeSong()});
+function startAmbientBgm(){
+ soundOn=true;getAudio();
+ $('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true');
+ clearTimeout(musicTimer);clearTimeout(ambientTimer);
+ playAmbientBgm();musicLoop();
+}
+$('sound').addEventListener('click',()=>{
+ soundOn=!soundOn;
+ $('sound').textContent=soundOn?'♫ Music on':'♫ Music off';
+ $('sound').setAttribute('aria-pressed',String(soundOn));
+ if(soundOn)startAmbientBgm();else{clearTimeout(musicTimer);clearTimeout(ambientTimer)}
+});
 /* Lightweight starfield and celebratory confetti, scaled for high-DPI screens. */
 const canvas=$('stars'),ctx=canvas.getContext('2d');let stars=[];function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(90,Math.floor(innerWidth*innerHeight/9500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.6,p:Math.random()*6}))}window.addEventListener('resize',resize);resize();let last=0;
 function draw(t){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(t/950+s.p));ctx.fillStyle='#ffe6b5';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;confettiPieces=confettiPieces.filter(p=>p.life-->0&&p.y<innerHeight+30);confettiPieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle='hsl('+p.hue+' 75% 75%)';ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.7);ctx.restore()});if(!reduced)requestAnimationFrame(draw)}if(!reduced)requestAnimationFrame(draw);else draw(0);
