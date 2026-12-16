@@ -316,10 +316,10 @@ $('restart').addEventListener('click',()=>{candlesOut=false;$('candles').classLi
 function getAudio(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==='suspended')audio.resume();return audio}
 function playNotes(notes){if(!soundOn)return;const ac=getAudio();if(!ac)return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.15)})}
 function musicLoop(){if(!soundOn)return;playNotes([392,523,659,784]);musicTimer=setTimeout(()=>{playNotes([349,440,523,698]);musicTimer=setTimeout(musicLoop,3100)},1600)}
-$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ Sound on':'♫ Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn){getAudio();musicLoop()}else{clearTimeout(musicTimer)}});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ Music on':'♫ Music off';$('sound').setAttribute('aria-pressed',String(soundOn));if(youtubePlayer&&youtubePlaying){try{if(soundOn)youtubePlayer.unMute();else youtubePlayer.mute()}catch(error){}}else if(soundOn){primeAudio();startAmbientBgm()}else stopAmbientBgm()});
 const songModal=$('songModal'),songFrame=$('songFrame');
 const officialSongUrl='https://www.youtube.com/embed/2g9zQp0jruM?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1';
-let youtubePlayer=null,ytApiRequested=false,bgmFallbackTimer=null,ambientTimer=null,ambientChord=0,ambientMaster=null;
+let youtubePlayer=null,ytApiRequested=false,bgmFallbackTimer=null,ambientTimer=null,ambientChord=0,ambientMaster=null,youtubePlaying=false;
 function primeAudio(){try{getAudio();if(audio&&audio.state==='suspended')audio.resume()}catch(error){console.warn('Audio is unavailable',error)}}
 function playAmbientBgm(){
  if(!audio||audio.state!=='running')return;
@@ -330,12 +330,12 @@ function playAmbientBgm(){
  ambientTimer=setTimeout(playAmbientBgm,3000);
 }
 function stopAmbientBgm(){clearTimeout(ambientTimer);ambientTimer=null;if(ambientMaster&&audio){ambientMaster.gain.cancelScheduledValues(audio.currentTime);ambientMaster.gain.setTargetAtTime(0,audio.currentTime,.18)}}
-function startAmbientBgm(){if(!audio)return;if(ambientMaster)ambientMaster.gain.setTargetAtTime(.32,audio.currentTime,.2);if(!ambientTimer)playAmbientBgm()}
-function handleYouTubeState(event){if(event.data===1){clearTimeout(bgmFallbackTimer);stopAmbientBgm();soundOn=true;$('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true')}else if(event.data===0){if(!ambientTimer)startAmbientBgm()}}
+function startAmbientBgm(){if(!audio)return;if(ambientMaster)ambientMaster.gain.setTargetAtTime(.32,audio.currentTime,.2);if(!ambientTimer)playAmbientBgm();soundOn=true;$('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true')}
+function handleYouTubeState(event){if(event.data===1){youtubePlaying=true;clearTimeout(bgmFallbackTimer);stopAmbientBgm();soundOn=true;$('sound').textContent='♫ Music on';$('sound').setAttribute('aria-pressed','true')}else if(event.data===0){youtubePlaying=false;if(!ambientTimer)startAmbientBgm()}}
 function loadYouTubeApi(){if(ytApiRequested)return;ytApiRequested=true;window.onYouTubeIframeAPIReady=function(){try{youtubePlayer=new YT.Player('songFrame',{events:{onReady:e=>{try{e.target.playVideo()}catch(error){}},onStateChange:handleYouTubeState,onError:()=>{clearTimeout(bgmFallbackTimer);startAmbientBgm()}}})}catch(error){clearTimeout(bgmFallbackTimer);startAmbientBgm()}};const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>{clearTimeout(bgmFallbackTimer);startAmbientBgm()};document.head.appendChild(script)}
 function startBirthdaySong(){songModal.classList.remove('hidden');primeAudio();songFrame.src=officialSongUrl;loadYouTubeApi();clearTimeout(bgmFallbackTimer);bgmFallbackTimer=setTimeout(()=>{if(!youtubePlayer||!ambientTimer)startAmbientBgm()},6500)}
 function openSong(){songModal.classList.remove('hidden');if(youtubePlayer){try{youtubePlayer.playVideo()}catch(error){}}else{startBirthdaySong()}$('songClose').focus()}
-function closeSong(){songModal.classList.add('hidden');if(youtubePlayer){try{youtubePlayer.pauseVideo()}catch(error){}}songFrame.src='';$('songOpen').focus();if(soundOn)startAmbientBgm()}
+function closeSong(){songModal.classList.add('hidden');if(youtubePlayer){try{youtubePlayer.pauseVideo()}catch(error){}}youtubePlaying=false;$('songOpen').focus();if(soundOn)startAmbientBgm()}
 $('songOpen').addEventListener('click',openSong);$('songClose').addEventListener('click',closeSong);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!songModal.classList.contains('hidden'))closeSong()});
 /* Lightweight starfield and celebratory confetti, scaled for high-DPI screens. */
@@ -343,7 +343,7 @@ const canvas=$('stars'),ctx=canvas.getContext('2d');let stars=[];function resize
 function draw(t){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(t/950+s.p));ctx.fillStyle='#ffe6b5';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;confettiPieces=confettiPieces.filter(p=>p.life-->0&&p.y<innerHeight+30);confettiPieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle='hsl('+p.hue+' 75% 75%)';ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.7);ctx.restore()});if(!reduced)requestAnimationFrame(draw)}if(!reduced)requestAnimationFrame(draw);else draw(0);
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'"></script>
 <script>
 (function(){
  const host=document.getElementById('cake3d'),wrap=document.getElementById('cakeWrap');
